@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://7u8my6w4ekey"]
+
+[ext_resource type="Script" uid="uid://dgvl16c4byo38" path="res://scripts/porta.gd" id="1_p1k0k"]
+[ext_resource type="Texture2D" uid="uid://t5p21kh4cjur" path="res://assets/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="2_gkj2c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_al66g"]
+atlas = ExtResource("2_gkj2c")
+region = Rect2(96, 96, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrdq6"]
+atlas = ExtResource("2_gkj2c")
+region = Rect2(112, 80, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkj2c"]
+atlas = ExtResource("2_gkj2c")
+region = Rect2(96, 64, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gkj2c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_al66g")
+}],
+"loop": false,
+"name": &"h_close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrdq6")
+}],
+"loop": false,
+"name": &"h_open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkj2c")
+}],
+"loop": false,
+"name": &"v_close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrdq6")
+}],
+"loop": false,
+"name": &"v_open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7lm0"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al66g"]
+size = Vector2(4, 30)
+
+[node name="Porta" type="StaticBody2D" unique_id=1012677765]
+z_index = 1
+y_sort_enabled = true
+collision_layer = 8
+script = ExtResource("1_p1k0k")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=980828044]
+sprite_frames = SubResource("SpriteFrames_gkj2c")
+animation = &"h_close"
+
+[node name="ColisaoH" type="CollisionShape2D" parent="." unique_id=572516092]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_m7lm0")
+debug_color = Color(0.5399015, 0.2653693, 0.81116545, 0.41960785)
+
+[node name="ColisaoV" type="CollisionShape2D" parent="." unique_id=554669041]
+shape = SubResource("RectangleShape2D_al66g")
+debug_color = Color(0, 0.6784314, 0.2901961, 0.18039216)

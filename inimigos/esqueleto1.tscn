@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bd0uu512falr8"]
+
+[ext_resource type="PackedScene" uid="uid://0rbd1seeismt" path="res://inimigos/inimigobase.tscn" id="1_hcwuk"]
+[ext_resource type="Script" uid="uid://qw5h8jfjstoe" path="res://scripts/esqueleto_1.gd" id="2_67hyf"]
+
+[node name="Inimigo" unique_id=2082140875 instance=ExtResource("1_hcwuk")]
+script = ExtResource("2_67hyf")
+attack_distance = 25.0
+
+[node name="VisionArea" parent="." index="0" unique_id=64295102]
+position = Vector2(1, -10)
+
+[node name="AttackArea" parent="." index="1" unique_id=2140612012]
+position = Vector2(0, -2)
+
+[node name="Hurtbox" parent="." index="2" unique_id=1808934864]
+visible = true
+position = Vector2(-1, -2)
+
+[node name="anim" parent="." index="3" unique_id=818774873]
+position = Vector2(5, -15)
+
+[node name="CollisionShape2D" parent="." index="4" unique_id=602657640]
+position = Vector2(1.5, -8.75)
+
+[node name="RayCast2D" parent="." index="5" unique_id=1090329266]
+position = Vector2(1, -10)
